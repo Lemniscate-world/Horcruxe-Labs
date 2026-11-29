@@ -533,14 +533,14 @@ class IdleWatcher:
 
     # ── Lecture event_bus ───────────────────────────────────────────────
 
-    def _read_last_activity(self) -> float:
-        """Lit le timestamp de la dernière activité depuis event_bus.db.
+    def _read_last_event_ts(self) -> Optional[float]:
+        """Timestamp du dernier événement, ou None si la source est absente/vide.
 
-        Returns:
-            float: timestamp Unix. now() si DB introuvable ou vide.
+        None est distinct de « maintenant » : la boucle de polling ne doit pas
+        interpréter une event_bus manquante comme une activité permanente.
         """
         if not self._event_bus_path.exists():
-            return time.time()
+            return None
         try:
             conn = sqlite3.connect(
                 f"file:{self._event_bus_path}?mode=ro",
@@ -556,9 +556,19 @@ class IdleWatcher:
                 conn.close()
             if row and row[0]:
                 return _parse_sqlite_dt(row[0])
-            return time.time()
+            return None
         except Exception:
-            return time.time()
+            return None
+
+    def _read_last_activity(self) -> float:
+        """Lit le timestamp de la dernière activité depuis event_bus.db.
+
+        Returns:
+            float: timestamp Unix. now() si DB introuvable ou vide (choix
+            conservateur pour les appels directs : on ne déclenche pas).
+        """
+        ts = self._read_last_event_ts()
+        return ts if ts is not None else time.time()
 
     # ── Boucle de polling ───────────────────────────────────────────────
 
@@ -566,8 +576,8 @@ class IdleWatcher:
         """Boucle principale du watcher."""
         while not self._stop_event.wait(self._interval):
             try:
-                last = self._read_last_activity()
-                if last > self.last_activity:
+                last = self._read_last_event_ts()
+                if last is not None and last > self.last_activity:
                     self.last_activity = last
                     continue
                 if not self.is_idle:
