@@ -1,0 +1,27 @@
+{
+  "root": "main",
+  "recherche": "002-calcul-logique",
+  "hypotheses": {
+    "H001-fermat-derivations": {
+      "question": "Un fragment nilpotent classique (style Fermat reals) derive-t-il les 5 derivees canoniques sans epsilon-delta ?",
+      "metric": "5/5 derivations correctes",
+      "status": "a-tester",
+      "branch": "hyp/002-calcul-logique/H001-fermat-derivations",
+      "runs": []
+    },
+    "H002-contre-exemples": {
+      "question": "Les 8 contre-exemples fondateurs sont-ils independants sur l'axiomatique minimale ?",
+      "metric": "8/8 independants, preuve machine",
+      "status": "a-tester",
+      "branch": "hyp/002-calcul-logique/H002-contre-exemples",
+      "runs": []
+    },
+    "H003-lean": {
+      "question": "Le fragment Fermat reals se mecanise-t-il en Lean 4 sans axiome ajoute ?",
+      "metric": "0 sorry, 0 axiome custom, 5+8 theoremes",
+      "status": "a-tester",
+      "branch": "hyp/002-calcul-logique/H003-lean",
+      "runs": []
+    }
+  }
+}
