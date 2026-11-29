@@ -13,6 +13,6 @@ Titre provisoire : *Spider Memory : a Hot RAM Cache with Background Watchers for
    - parité qualité (même formule)
    - ablation BM25/cosine/decay
 4. Related : EvolveR distillation, Obsidian 3-layer memory, hybrid search BM25+vector.
-5. Limites : silos domaines, triples non utilisés (→ Toile 4).
+5. Limites : silos domaines, triples non utilisés dans la V2 (→ Toile 4 faite : `code/weaver.py`, H003).
 
 Fichiers à ajouter : `paper.md`, `figures/`, `refs.bib`, `NOTES.md`.

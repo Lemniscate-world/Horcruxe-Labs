@@ -17,7 +17,7 @@ Hypothèse : charger tout en RAM au démarrage (embeddings décodés une fois), 
 
 1. Version labo propre, découplée de l'orchestrateur.
 2. Benchs reproductibles pour papier.
-3. Toiles 4-7 : Weaver, LRU 2.0, Mmap, Spider cron.
+3. Toile 4 Weaver faite (`code/weaver.py`, H003 : 2/2 en DUR synonymes vs 0/2 BM25) ; restent Toiles 5-7 : LRU 2.0, Mmap, Spider cron.
 4. Papiers au fur et à mesure dans `papers/`.
 
 Voir `ROADMAP_TOILES.md` et `notes/`.

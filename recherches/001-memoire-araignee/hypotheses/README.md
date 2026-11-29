@@ -14,10 +14,10 @@ hypotheses/
 ```
 
 Arbre actuel :
-- root `main` (Toiles 1-3 stables)
+- root `main` (Toiles 1-3 stables ; Toile 4 fusionnée dans `001-araignee`, pas encore dans `main`)
   - `hyp/H001-math-notation` — compresser principes en notations math, moins de tokens, plus facile à matcher ?
   - `hyp/H002-triples-only` — scorer seulement sur triples (s,p,o), pas sur texte ?
-  - `hyp/H003-graph-weaver` — graphe cross-domain + PageRank pour retrieval ?
+  - `hyp/H003-graph-weaver` — graphe cross-domain (overlap + triples) — **mergé** dans `001-araignee` : 2/2 DUR vs 0/2 BM25.
 
 Règles :
 1. 1 hypothèse = 1 question falsifiable + 1 métrique (ex : tokens -30% à qualité égale).

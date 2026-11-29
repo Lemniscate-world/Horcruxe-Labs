@@ -31,4 +31,4 @@ orx paper <arxiv-id>   # lit un papier pour R81
 
 OpenResearch est local-first : projets, runs, logs restent sur ta machine (`127.0.0.1` + SQLite local). Rien n'est publié sauf si tu pousses vers GitHub ou soumets un papier. Compte openresearch.sh optionnel (que pour compute managé).
 
-Prochaine action : dis-moi quand `orx` est installé, je crée le projet + les 3 expériences H001/H002/H003 dedans.
+État 2026-11-29 : `orx` est installé et H003 est fusionnée dans `001-araignee` (2/2 DUR vs 0/2 BM25). Prochaine action : créer le projet + les expériences encore ouvertes (H001, H004) si on veut le suivi ORX.

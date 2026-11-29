@@ -12,4 +12,10 @@ Lancer tests (depuis ce dossier) :
 python -m pytest ../tests/test_spider_cache.py -v
 ```
 
-Prochain code labo : `bench_latency.py`, `weaver.py` (Toile 4) — à créer ici.
+Fichiers labo :
+
+- `bench_latency.py` — bench V1 honnête (embeddings réels, N=500).
+- `bench_v2.py` — bench fair (mêmes 50 candidats, embed mocké, N=2000).
+- `bench_h003.py` — bench Weaver (corpus facile + DUR synonymes/distracteurs).
+- `weaver.py` — Toile 4, liens cross-domaines (overlap lexical + triples). Créé ici, pas copié de russel-agent.
+- `visualize_embeddings.py` — figure PCA des embeddings.
