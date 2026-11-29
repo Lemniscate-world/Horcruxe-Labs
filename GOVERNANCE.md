@@ -9,5 +9,7 @@ Règles qui s'appliquent à Horcruxe Labs :
 - **R102 test coverage** (`rule_102_test_coverage.md:1`) : ≥80% total, fallback paths 100%, pas de module à 0% commité.
 - **R108 validation pipeline** : gates progressifs avant papier (bench → ablation → review).
 - **R75 desk research** : revue bib avant de clamer nouveauté.
+- **R110 blogging (lambda-Section)** : toute séance Horcruxe Labs = labo + blog en parallèle. Chaque Toile / T-step produit son billet (build log R110.2) : problème → mesure → décision. Pas de recherche sans trace blog.
+- **Règle labo-blog (2026-10-04, permanente)** : quand l'utilisateur travaille à Horcruxe Labs, il écrit le blog en même temps. L'assistant doit toujours : 1) rappeler le billet lié, 2) proposer l'angle blog + extrait, 3) ne jamais clore une étape sans note blog. Ne jamais oublier.
 
 Ne pas copier les règles ici. Lire le master dans kuro-rules.
