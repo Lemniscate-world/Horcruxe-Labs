@@ -11,9 +11,16 @@ groups:
   - recherche: 001-memoire-araignee
     baseline: python recherches/001-memoire-araignee/code/bench_v2.py --n 2000 --queries 30 --seed 42
     experiments: [H001-math-notation, H003-graph-weaver]
+  - recherche: 004-codebase-as-math  # théorie unifiée, départ zéro théorique, papier visé
+    baseline: notes/synthese.md  # pas de baseline code avant T4 (R81) ; terrain T5 = Horcruxe Labs lui-même
+    experiments: [H001-codebase-espace, H003-metrique-borne, H005-unification]
   - recherche: 002-xxx  # template : copier ce bloc pour chaque nouvelle recherche
     baseline: python recherches/002-xxx/code/bench_v1.py --seed 42
     experiments: [H001]
+
+  # 005-kuro-harness : pas de groupe ORX ici.
+  # Le banc est dans kuro-rules/evals ; les runs se font dans kuro-rules.
+  # Le labo tient le registre et les fiches ; kuro-rules tient l'évaluateur.
 
 workflow:
   auto: .\scripts\orx_auto.ps1        # 1 commande : dashboard + baseline + exps + scoreboard

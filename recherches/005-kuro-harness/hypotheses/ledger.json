@@ -1,0 +1,42 @@
+{
+  "root": "main",
+  "recherche": "005-kuro-harness",
+  "bench": "kuro-rules/evals/eval_rules.py",
+  "hypotheses": {
+    "K001-compression-regles": {
+      "question": "Compresser les règles réduit-il les tokens sans baisser le pass rate ?",
+      "metric": "tokens -15% à pass_rate >= h0",
+      "status": "a-tester",
+      "branch": "hyp/005-kuro-harness/K001-compression-regles",
+      "runs": []
+    },
+    "K002-memoire-retrieval": {
+      "question": "Un retrieval hybride (BM25 + vecteurs + graphe) retrouve-t-il les règles/faits pertinents mieux que le pack complet ?",
+      "metric": "rappel@k et pass_rate >= h0",
+      "status": "a-tester",
+      "branch": "hyp/005-kuro-harness/K002-memoire-retrieval",
+      "runs": []
+    },
+    "K003-routing-contexte": {
+      "question": "Router les règles par type de tâche bat-il le pack uniforme sur le front perf/coût ?",
+      "metric": "points non-dominés sur pass_rate vs tokens",
+      "status": "a-tester",
+      "branch": "hyp/005-kuro-harness/K003-routing-contexte",
+      "runs": []
+    },
+    "K004-eval-judges": {
+      "question": "Un judge LLM seul rate-t-il ≥ 30% des échecs détectés par l'évaluateur exécutable ?",
+      "metric": "taux d'échecs manqués par le judge",
+      "status": "a-tester",
+      "branch": "hyp/005-kuro-harness/K004-eval-judges",
+      "runs": []
+    },
+    "K005-tool-orchestration": {
+      "question": "Une politique d'outils explicite réduit-elle les appels inutiles sans baisser le pass rate ?",
+      "metric": "appels outils -X% à pass_rate >= h0",
+      "status": "a-tester",
+      "branch": "hyp/005-kuro-harness/K005-tool-orchestration",
+      "runs": []
+    }
+  }
+}

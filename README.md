@@ -8,6 +8,7 @@ Labo de recherches personnelles. Chaque recherche a son dossier isolé sous `rec
 Horcruxe Labs/
   README.md
   RESEARCH_MAP.md          # index de toutes les recherches
+  library/                 # papiers externes : fiches + PDFs locaux (jamais en git)
   papers/                  # index global des papiers publiés / en cours
   templates/
     RECHERCHE_TEMPLATE.md  # pour créer recherche N+1
@@ -29,9 +30,11 @@ Horcruxe Labs/
 2. On ne modifie jamais `russel-agent/` depuis ici. Ici c'est la version labo, propre, publiable.
 3. Provenance toujours notée : d'où vient le code, quel commit / quel fichier.
 4. Chaque papier a son dossier `papers/draft-XXX-slug/` avec outline, figures, bib.
+5. Un papier externe = une fiche dans `library/cards/`. Les PDFs et annotations vivent dans Zotero ; les annotations exportées sont dans `library/notes/`. Fallback PDF local dans `library/pdf/` (gitignoré).
 
 ## Recherche active
 
 - `recherches/001-memoire-araignee/` — SpiderCache / La Forme Araignée (Toiles 1-7)
+- `recherches/005-kuro-harness/` — techniques de la littérature pour améliorer Kuro
 
 Voir `RESEARCH_MAP.md`.

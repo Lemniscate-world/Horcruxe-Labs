@@ -1,0 +1,71 @@
+# Registre des techniques — sortie de library/cards/ vers le code.
+#
+# Une technique = un mécanisme réutilisable extrait d'un papier, avec sa source,
+# la recherche qui la teste, et les changements qu'elle a produits.
+# `source` doit être un `id` de fiche existante.
+# `changes` sont des chemins relatifs à kuro-rules/ (ou au repo courant).
+#
+# status : idea | testing | adopted | rejected | deferred
+
+version: 1
+
+techniques:
+  - id: T001-frozen-evaluator
+    name: Évaluateur figé
+    summary: L'évaluateur est scellé par hash ; l'agent qui réécrit les règles ne peut pas le modifier. Un re-freeze exige l'humain.
+    source: arxiv:2610.26770
+    researches: [005-kuro-harness]
+    hypotheses: [K004-eval-judges]
+    changes: [rules/rule_125_harness_evolution.md, evals/eval_rules.py]
+    status: adopted
+    added: 2026-11-20
+
+  - id: T002-pareto-selection
+    name: Sélection Pareto performance/coût
+    summary: On garde le front non-dominé pass_rate vs tokens, pas un "meilleur" unique. Plancher PR(h) >= PR(h0).
+    source: arxiv:2610.26770
+    researches: [005-kuro-harness]
+    hypotheses: [K001-compression-regles, K003-routing-contexte]
+    changes: [rules/rule_125_harness_evolution.md, scripts/evolve_rules.py]
+    status: adopted
+    added: 2026-11-20
+
+  - id: T003-dpp-coreset
+    name: Coreset DPP
+    summary: Coreset divers (DPP greedy) et dense (règles longues) pour analyser un sous-ensemble représentatif au lieu de tout.
+    source: arxiv:2610.26770
+    researches: [005-kuro-harness]
+    hypotheses: [K001-compression-regles]
+    changes: [rules/rule_125_harness_evolution.md, scripts/evolve_rules.py]
+    status: adopted
+    added: 2026-11-20
+
+  - id: T004-cross-harness-oa18
+    name: Design orthogonal OA(18, 3⁵, 2)
+    summary: Tester un changement sur au moins 3 configs orthogonales du design OA 5×3 avant merge.
+    source: arxiv:2610.29458
+    researches: [005-kuro-harness]
+    hypotheses: [K003-routing-contexte]
+    changes: [rules/rule_125_harness_evolution.md, evals/harness_configs/orthogonal_18.json]
+    status: adopted
+    added: 2026-11-20
+
+  - id: T005-blackbox-configs
+    name: Harnesses externes blackbox
+    summary: Trois harnesses jamais vus (claude_code, gemini_cli, cursor) pour détecter le surfit au wrapper de dev.
+    source: arxiv:2610.29458
+    researches: [005-kuro-harness]
+    hypotheses: [K003-routing-contexte]
+    changes: [rules/rule_125_harness_evolution.md, evals/harness_bench.py, evals/harness_configs/blackbox_bench.json]
+    status: adopted
+    added: 2026-11-20
+
+  - id: T006-rollout-replay
+    name: Rollouts append-only + replay
+    summary: Chaque rollout propose une trajectoire, le juge figé la fige ; trajectoires en append-only, providers simulated/subprocess/replay.
+    source: arxiv:2610.29458
+    researches: [005-kuro-harness]
+    hypotheses: [K003-routing-contexte, K005-tool-orchestration]
+    changes: [rules/rule_125_harness_evolution.md, evals/harness_rollout.py, evals/harness_trajectories/schema.json]
+    status: testing
+    added: 2026-11-20

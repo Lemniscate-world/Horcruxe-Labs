@@ -12,3 +12,10 @@ node_modules/
 dist/
 build/
 .env
+
+# Library: PDFs are local-only, never committed
+library/pdf/
+library/text/
+library/inbox/*.pdf
+library/.zotero-cache/
+
