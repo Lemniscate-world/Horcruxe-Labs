@@ -1,0 +1,88 @@
+# Horcruxe Labs — garde-fous machine (R12/R13b/R62/R116/R127)
+#
+# Source de vérité des non-objectifs. `scripts/check_guardrails.py` le lit ;
+# le CI échoue si une règle `fail` casse. Ce n'est pas un document de plus :
+# c'est ce qui empêche le labo de dériver vers un produit, un 6e sujet, ou
+# un papier sans preuve.
+version = 1
+updated = "2026-12-07"
+
+[scope]
+max_research = 5
+max_active_fronts = 1
+max_repo_mb = 10
+stale_front_days = 90
+
+[paths]
+# Fichiers qui ne doivent JAMAIS être suivis par git.
+forbidden_tracked = [
+  "PLAN.md",
+  "SESSION_SUMMARY.md",
+  "*.pdf",
+  ".env",
+  "finances*.json",
+  "strategy*.json",
+  "library/pdf/**",
+  "library/text/**",
+  "russel-agent/**",
+  "**/prod/**",
+  "**/production/**",
+]
+required_public = ["README.md", "RESEARCH_MAP.md"]
+required_local = ["PLAN.md"]
+
+# Statuts :
+#   front   = l'unique recherche avec du code en cours
+#   queued  = active en notes, attend que le front se libère
+#   paused  = pas de prochain pas
+#   archived = fermée
+[[research]]
+id = "001"
+slug = "memoire-araignee"
+title = "Mémoire Araignée"
+status = "front"
+question = "Une mémoire en toile (graphe + propagation) retrouve-t-elle mieux qu'un index plat, surtout cross-domaine ?"
+next_step = "Prototype de propagation (PageRank personnalisé) sur le graphe Weaver + bench H004 vs BM25/cosine"
+next_review = "2026-12-21"
+kill_by = "2027-03-07"
+kill_if = "pas de draft-001 v0.3 centré sur la toile (graphe + propagation), pas sur le cache"
+
+[[research]]
+id = "002"
+slug = "calcul-logique"
+title = "Calcul Logique"
+status = "queued"
+question = "Un fragment Fermat reals mécanisé en Lean/Coq est-il viable ?"
+next_step = "T6 : 5 dérivations machine, timebox 6 semaines, après 001 v0.3"
+review_by = "2027-01-15"
+kill_if = "moins de 5 dérivations vérifiées par la machine"
+
+[[research]]
+id = "003"
+slug = "linguistique-mathematique"
+title = "Linguistique Mathématique"
+status = "queued"
+question = "Peut-on mathématiser le langage via Shannon (entropie, information mutuelle) ?"
+next_step = "T1 : terminology scan + landmarks"
+review_by = "2027-06-07"
+kill_if = "aucune note T1 au 2027-06-07 -> repasser en idée"
+
+[[research]]
+id = "004"
+slug = "codebase-as-math"
+title = "Codebase As Math"
+status = "queued"
+question = "Un codebase est-il un objet mathématique mesurable, et le code une notation exécutable ?"
+next_step = "T2 : landmarks (Curry-Howard, MSR, catégories)"
+review_by = "2027-06-07"
+kill_if = "aucune note T2 au 2027-06-07 -> repasser en idée"
+
+[[research]]
+id = "005"
+slug = "kuro-harness"
+title = "Kuro Harness"
+status = "queued"
+question = "Quelles techniques de la littérature améliorent le harness Kuro sans régression ?"
+next_step = "T1 : catalogue de techniques + lien avec kuro-rules"
+review_by = "2027-06-07"
+kill_if = "aucune technique adoptée dans kuro-rules sous 3 mois"

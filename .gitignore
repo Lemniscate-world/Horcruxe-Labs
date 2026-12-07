@@ -19,3 +19,10 @@ library/text/
 library/inbox/*.pdf
 library/.zotero-cache/
 
+# Private plans (R62): never committed
+PLAN.md
+ROADMAP.md
+PRD.md
+
+# Session summaries stay local (R76)
+SESSION_SUMMARY.md

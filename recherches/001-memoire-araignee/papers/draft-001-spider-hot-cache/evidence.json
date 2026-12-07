@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-07",
+  "artifacts": [
+    "bench-v2.json",
+    "../../benchmarks/runs/H003.json",
+    "../../code/bench_v2.py",
+    "../../code/weaver.py"
+  ],
+  "note": "Preuve actuelle : bench fair + Weaver H003. Le papier v0.3 doit ajouter la propagation sur le graphe (H004), pas seulement le cache."
+}

@@ -1,0 +1,30 @@
+name: research-guardrails
+
+# Garde-fous du labo : scope, front unique, fichiers interdits, preuves,
+# criteres d'arret. Le CI echoue si une regle "fail" casse.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Check guardrails
+        run: python scripts/check_guardrails.py --strict
+      - name: Test guardrails
+        run: python -m pytest tests/test_guardrails.py -q
